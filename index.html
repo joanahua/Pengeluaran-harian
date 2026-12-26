@@ -3,28 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kuis Sederhana</title>
+  <title>Pencatat Pengeluaran Nota</title>
   <link rel="stylesheet" href="style.css">
+
+  <!-- Library OCR (baca teks dari foto nota) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <!-- Library Export Spreadsheet (.xlsx) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Library Export PDF -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 </head>
 <body>
-  <div class="kotak-kuis">
-    <div id="halaman-kuis">
-      <div class="info">
-        <span id="nomor-soal">Soal 1 / 5</span>
-        <span id="skor">Skor: 0</span>
+  <div class="wadah">
+    <h1>Pencatat Pengeluaran Nota</h1>
+
+    <!-- Upload / Foto Nota -->
+    <section class="kartu">
+      <h2>1. Upload / Foto Nota</h2>
+      <input type="file" id="input-foto" accept="image/*" capture="environment">
+      <div id="wadah-preview" class="sembunyi">
+        <img id="preview-foto" alt="Preview Nota">
+      </div>
+      <p id="status-ocr" class="status">Pilih atau foto nota untuk membaca otomatis.</p>
+    </section>
+
+    <!-- Form Input (otomatis terisi dari OCR, bisa diedit manual) -->
+    <section class="kartu">
+      <h2>2. Data Pengeluaran</h2>
+      <form id="form-pengeluaran">
+        <label>Tanggal</label>
+        <input type="date" id="tanggal" required>
+
+        <label>Nama Barang / Keterangan</label>
+        <input type="text" id="keterangan" placeholder="Contoh: Belanja kebutuhan" required>
+
+        <label>Pengeluaran Barang (Rp)</label>
+        <input type="number" id="nominal-barang" min="0" value="0" required>
+
+        <label>Pengeluaran Pajak (Rp)</label>
+        <input type="number" id="nominal-pajak" min="0" value="0" required>
+
+        <button type="submit" class="tombol tombol-utama">Simpan Data</button>
+      </form>
+    </section>
+
+    <!-- Ringkasan & Export -->
+    <section class="kartu">
+      <h2>3. Rekap & Export</h2>
+      <div class="ringkasan">
+        <div>Total Barang: <strong id="total-barang">Rp 0</strong></div>
+        <div>Total Pajak: <strong id="total-pajak">Rp 0</strong></div>
+        <div>Grand Total: <strong id="grand-total">Rp 0</strong></div>
       </div>
 
-      <h2 id="pertanyaan">Pertanyaan muncul di sini</h2>
-      <div id="pilihan" class="daftar-pilihan"></div>
+      <div class="aksi-export">
+        <button id="btn-pdf" class="tombol tombol-merah">Download PDF</button>
+        <button id="btn-excel" class="tombol tombol-hijau">Download Excel</button>
+        <button id="btn-hapus-semua" class="tombol tombol-abu">Hapus Semua</button>
+      </div>
 
-      <button id="tombol-lanjut" class="tombol sembunyi">Lanjut</button>
-    </div>
-
-    <div id="halaman-hasil" class="sembunyi">
-      <h2>Selesai!</h2>
-      <p>Skor akhir kamu: <strong id="skor-akhir">0</strong></p>
-      <button id="tombol-ulang" class="tombol">Ulangi</button>
-    </div>
+      <div class="bungkus-tabel">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Keterangan</th>
+              <th>Barang</th>
+              <th>Pajak</th>
+              <th>Total</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-data"></tbody>
+        </table>
+      </div>
+    </section>
   </div>
 
   <script src="script.js"></script>
