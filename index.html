@@ -3,11 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Judul Proyek</title>
+  <title>Kuis Sederhana</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Konten HTML taruh di sini -->
+  <div class="kotak-kuis">
+    <div id="halaman-kuis">
+      <div class="info">
+        <span id="nomor-soal">Soal 1 / 5</span>
+        <span id="skor">Skor: 0</span>
+      </div>
+
+      <h2 id="pertanyaan">Pertanyaan muncul di sini</h2>
+      <div id="pilihan" class="daftar-pilihan"></div>
+
+      <button id="tombol-lanjut" class="tombol sembunyi">Lanjut</button>
+    </div>
+
+    <div id="halaman-hasil" class="sembunyi">
+      <h2>Selesai!</h2>
+      <p>Skor akhir kamu: <strong id="skor-akhir">0</strong></p>
+      <button id="tombol-ulang" class="tombol">Ulangi</button>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
